@@ -1,0 +1,19 @@
+.PHONY: up down restart logs clean shell-backend shell-frontend
+
+down:
+	docker compose down
+up: down
+	docker compose up --build
+restart:
+	docker compose restart
+logs:
+	docker compose logs -f
+remove-all:
+	@echo -e "\033[31m REMOVING ALL DATA in 5s (Ctrl + C to cancel)\033[0m"
+	@sleep 5
+	docker compose down -v
+
+shell-backend:
+	docker exec -it fastapi_backend /bin/sh
+shell-frontend:
+	docker exec -it vue_frontend /bin/sh
