@@ -1,8 +1,8 @@
-.PHONY: up down restart logs clean shell-backend shell-frontend
+.PHONY: start stop restart logs remove-all shell-backend shell-frontend
 
-down:
+stop:
 	docker compose down
-up: down
+start: down
 	docker compose up --build -d
 	@./banner.sh
 	@sleep 3
