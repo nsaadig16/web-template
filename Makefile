@@ -3,7 +3,12 @@
 down:
 	docker compose down
 up: down
-	docker compose up --build
+	docker compose up --build -d
+	@./banner.sh
+	@sleep 3
+	@echo "Starting container logs..."
+	@sleep 3
+	@docker compose logs -f frontend backend
 restart:
 	docker compose restart
 logs:
