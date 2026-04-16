@@ -34,5 +34,4 @@ You can use the following commands in the Makefile:
 > The `remove-all` command will delete the data stored in the database!
 
 ---
-
 *Template by @nsaadig16*

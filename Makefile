@@ -2,7 +2,7 @@
 
 stop:
 	docker compose down
-start: down
+start: stop
 	docker compose up --build -d
 	@./banner.sh
 	@sleep 3
